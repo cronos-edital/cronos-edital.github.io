@@ -322,7 +322,7 @@
       <h1>Organize seu edital.<br><em>Evolua</em> seus estudos.</h1>
       <p class="lede">Cronos Edital transforma qualquer edital de concurso público em um plano de estudo prático: matérias, cronograma, sessões cronometradas, simulados e revisão espaçada — tudo em um único app, sem depender de planilhas.</p>
       <div class="hero-actions">
-        <a class="btn-download" id="hero-download" href="https://github.com/cronos-edital/cronos-edital-downloads/releases/latest/download/cronoseditais.apk">
+        <a class="btn-download" id="hero-download" href="https://github.com/cronos-edital/cronos-edital/releases/latest/download/app-release.apk">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>
           Baixar APK agora
         </a>
@@ -415,9 +415,9 @@
         <h2>Baixe sempre a build mais recente</h2>
         <p class="lead">O botão abaixo aponta para o pacote assinado da última versão publicada. Cada atualização do app republica este mesmo link — não é preciso guardar favoritos de versão.</p>
         <div class="hero-actions">
-          <a class="btn-download" id="panel-download" href="https://github.com/cronos-edital/cronos-edital-downloads/releases/latest/download/cronoseditais.apk">
+          <a class="btn-download" id="panel-download" href="https://github.com/cronos-edital/cronos-edital/releases/latest/download/app-release.apk">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>
-            Baixar cronoseditais.apk
+            Baixar app-release.apk
           </a>
           <div class="dl-meta">Versão <strong id="meta-version-2">—</strong> · <span id="meta-size-2">—</span></div>
         </div>
@@ -462,7 +462,7 @@
       document.getElementById('meta-size-2').textContent = sizeMb;
       document.getElementById('meta-sha').textContent = data.sha256;
 
-      const url = data.downloadUrl || 'https://github.com/cronos-edital/cronos-edital-downloads/releases/latest/download/cronoseditais.apk';
+      const url = data.downloadUrl || 'https://github.com/cronos-edital/cronos-edital/releases/latest/download/app-release.apk';
       document.getElementById('hero-download').href = url;
       document.getElementById('panel-download').href = url;
     })

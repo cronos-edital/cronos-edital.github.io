@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Termos de Uso — Cronos Edital</title>
+<link rel="icon" href="./icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0A0C10;
+    --surface: #13161D;
+    --orange: #FB7A24;
+    --ink: #F3F5F8;
+    --muted: #9BA3B4;
+    --border: rgba(255, 255, 255, 0.09);
+    --max: 820px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2 { font-family: 'Sora', 'IBM Plex Sans', system-ui, sans-serif; }
+  a { color: var(--orange); }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px 64px; }
+  header.site {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(10, 12, 16, 0.88);
+    backdrop-filter: saturate(140%) blur(6px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 28px; max-width: 1120px; margin: 0 auto;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; text-decoration: none; color: var(--ink); }
+  .brand img { width: 30px; height: 30px; border-radius: 8px; object-fit: cover; }
+  main { padding: 56px 0 0; }
+  h1 { font-size: 2rem; margin-bottom: 8px; }
+  .updated { color: var(--muted); font-size: 0.86rem; margin-bottom: 36px; }
+  section { margin-bottom: 28px; }
+  h2 { font-size: 1.1rem; margin-bottom: 8px; }
+  p { color: var(--muted); line-height: 1.7; margin: 0 0 12px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 24px 26px; margin-bottom: 20px;
+  }
+  .card p:last-child { margin-bottom: 0; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="./"><img src="./icon.png" alt="" /> Cronos Edital</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Termos de Uso</h1>
+  <div class="updated">Última atualização: dezembro de 2026.</div>
+
+  <div class="card">
+    <p>O Cronos Edital é um software livre e de código aberto, distribuído
+    gratuitamente sob a licença MIT. Use por sua conta e risco: o
+    aplicativo é fornecido "como está", sem garantias de qualquer tipo.</p>
+  </div>
+
+  <section>
+    <h2>Gratuito, sem níveis pagos</h2>
+    <p>O app não vende nenhum recurso, não tem assinatura, não tem
+    licença por dispositivo e não exibe anúncios. Nenhuma funcionalidade
+    fica bloqueada atrás de pagamento.</p>
+  </section>
+
+  <section>
+    <h2>Seu conteúdo, sua responsabilidade</h2>
+    <p>O conteúdo dos editais, questões e materiais que você cadastra é de
+    sua responsabilidade. O app não fornece, não licencia e não verifica
+    esse conteúdo — inclusive o conteúdo gerado com ajuda de IA que você
+    mesmo escolhe importar.</p>
+  </section>
+
+  <section>
+    <h2>Código-fonte</h2>
+    <p>O código-fonte está disponível publicamente no GitHub da
+    organização Cronos Edital. Veja o arquivo <code>LICENSE</code> do
+    repositório para os termos exatos de uso, cópia e distribuição.</p>
+  </section>
+
+  <section>
+    <h2>Distribuição do APK</h2>
+    <p>O APK é distribuído fora da Play Store, diretamente pelas releases
+    do repositório no GitHub. Confira sempre o SHA-256 do pacote antes de
+    instalar.</p>
+  </section>
+</main>
+
+</body>
+</html>

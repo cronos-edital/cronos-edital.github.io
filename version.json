@@ -1,9 +1,9 @@
 {
-  "version": "1.0.39",
-  "tag": "v1.0.39",
-  "releasedAt": "2026-10-23T18:16:51Z",
-  "sizeBytes": 69797394,
-  "sha256": "63b85237a262f9596dc8f928ab03d16030fffb96a593d414427b4f99685800f9",
-  "filename": "cronoseditais.apk",
-  "downloadUrl": "https://github.com/cronos-edital/cronos-edital-downloads/releases/latest/download/cronoseditais.apk"
+  "version": "1.0.0",
+  "tag": "v1.0.0",
+  "releasedAt": "2026-12-21T22:58:50Z",
+  "sizeBytes": 64775079,
+  "sha256": "a5845f48270cce5005484f35542bf8e66340f9077a030b8d5d2a4a4b5810e394",
+  "filename": "app-release.apk",
+  "downloadUrl": "https://github.com/cronos-edital/cronos-edital/releases/latest/download/app-release.apk"
 }

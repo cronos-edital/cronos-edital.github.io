@@ -55,7 +55,12 @@
   }
   #baixar:hover { background: var(--orange-dark); transform: translateY(-2px); }
   #baixar svg { width: 20px; height: 20px; }
-  .meta { color: var(--muted); font-size: .86rem; }
+  #linux {
+    display: inline-flex; align-items: center; text-decoration: none; font-weight: 600; font-size: 1.05rem;
+    padding: 14px 24px; border-radius: 14px; border: 1px solid var(--orange); color: var(--orange);
+  }
+  #linux:hover { background: var(--orange-soft); }
+  .meta { color: var(--muted); font-size: .86rem; flex-basis: 100%; }
 
   [role=tablist] { display: flex; gap: 8px; flex-wrap: wrap; }
   [role=tab] {
@@ -114,6 +119,7 @@
     main { display: flex; flex-direction: column; align-items: center; gap: 0; text-align: center; }
     main > section { display: contents; }
     .acao { flex-direction: column; justify-content: center; gap: 10px; margin: 22px 0; }
+    .meta { flex-basis: auto; }
     .palco { order: 1; height: auto; }
     [role=tablist] { order: 2; justify-content: center; margin-top: 20px; }
     .frase { order: 3; }
@@ -148,7 +154,8 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>
         Baixar APK
       </a>
-      <span class="meta">Android<span id="versao"></span></span>
+      <a id="linux" href="https://github.com/cronos-edital/cronos-edital/releases/latest">Baixar para Linux</a>
+      <span class="meta">Android e Linux (x86_64)<span id="versao"></span></span>
     </div>
 
     <div role="tablist" aria-label="Telas do app">
@@ -183,12 +190,19 @@
 </footer>
 
 <dialog id="instalar" aria-labelledby="titulo-instalar">
-  <h2 id="titulo-instalar">Como instalar no Android</h2>
+  <h2 id="titulo-instalar">Como instalar</h2>
+  <p><strong>Android</strong></p>
   <ol>
     <li>Toque em <strong>Baixar APK</strong>.</li>
     <li>No Android, permita a instalação de fontes desconhecidas para o navegador ou gerenciador de arquivos usado.</li>
     <li>Abra o arquivo baixado e confirme a instalação.</li>
     <li>Abra o Cronos Edital e cadastre seu primeiro edital.</li>
+  </ol>
+  <p><strong>Linux (x86_64)</strong></p>
+  <ol>
+    <li>Baixe o arquivo <code>.AppImage</code>.</li>
+    <li>Marque-o como executável (<code>chmod +x</code>) e abra.</li>
+    <li>Ele não se atualiza sozinho: para atualizar, baixe o arquivo novo.</li>
   </ol>
   <ul>
     <li class="selo">Sem conta</li>
@@ -237,9 +251,12 @@
     .then((d) => {
       const partes = [];
       if (d.version) partes.push(`versão ${d.version}`);
-      if (d.sizeBytes) partes.push(`${Math.round(d.sizeBytes / 1048576)} MB`);
+      if (d.sizeBytes) partes.push(`APK ${Math.round(d.sizeBytes / 1048576)} MB`);
       if (partes.length) $('versao').textContent = ` · ${partes.join(' · ')}`;
       if (d.downloadUrl) $('baixar').href = d.downloadUrl;
+      if (/^\d+\.\d+\.\d+$/.test(d.version)) {
+        $('linux').href = `https://github.com/cronos-edital/cronos-edital/releases/download/v${d.version}/cronos-edital-v${d.version}-x86_64.AppImage`;
+      }
       if (d.sha256) { $('sha').textContent = d.sha256; $('sha-linha').hidden = false; }
     })
     .catch(() => {});

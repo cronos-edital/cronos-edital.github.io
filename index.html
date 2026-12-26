@@ -3,477 +3,246 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Cronos Edital — Organize seu edital. Evolua seus estudos.</title>
-<meta name="description" content="Cronos Edital transforma qualquer edital de concurso público em plano de estudo: matérias, cronograma, cronômetro, simulados e flashcards, com dados 100% locais no seu aparelho." />
+<title>Cronos Edital — Seu edital vira plano de estudo</title>
+<meta name="description" content="App gratuito e de código aberto que transforma o edital do concurso em plano de estudo: matérias, cronograma, cronômetro e revisão. Sem anúncios, sem conta, offline." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://cronos-edital.github.io/" />
+<meta property="og:title" content="Cronos Edital — Seu edital vira plano de estudo" />
+<meta property="og:description" content="App gratuito para concursos: sem anúncios, sem conta e funciona offline." />
+<meta property="og:image" content="https://cronos-edital.github.io/og.png" />
+<meta property="og:locale" content="pt_BR" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="./icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --bg: #0A0C10;
-    --surface: #13161D;
-    --surface-2: #1A1E27;
-    --orange: #FB7A24;
-    --orange-dark: #E06310;
-    --orange-soft: rgba(251, 122, 36, 0.14);
-    --emerald: #34D399;
-    --ink: #F3F5F8;
-    --ink-on-orange: #170D04;
-    --muted: #9BA3B4;
-    --border: rgba(255, 255, 255, 0.09);
-    --radius: 14px;
-    --max: 1120px;
+    --bg: #0A0C10; --surface: #13161D; --surface-2: #1A1E27;
+    --orange: #FB7A24; --orange-dark: #E06310; --orange-soft: rgba(251,122,36,.14);
+    --ink: #F3F5F8; --ink-on-orange: #170D04; --muted: #9BA3B4;
+    --border: rgba(255,255,255,.09); --max: 1120px;
   }
-
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
   body {
-    margin: 0;
-    font-family: 'IBM Plex Sans', system-ui, sans-serif;
-    color: var(--ink);
-    background: var(--bg);
+    margin: 0; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden;
+    font-family: 'IBM Plex Sans', system-ui, sans-serif; color: var(--ink);
+    background: radial-gradient(60rem 40rem at 78% 45%, rgba(251,122,36,.20), transparent 70%), var(--bg);
     -webkit-font-smoothing: antialiased;
-    text-wrap: pretty;
   }
-  h1, h2, h3 { font-family: 'Sora', 'IBM Plex Sans', system-ui, sans-serif; margin: 0; }
-  p { margin: 0; color: var(--muted); line-height: 1.6; }
+  h1, h2 { font-family: 'Sora', system-ui, sans-serif; margin: 0; }
   a { color: inherit; }
-  img { max-width: 100%; display: block; }
+  :focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+  .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding-inline: 24px; }
 
-  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 16px; padding-bottom: 8px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; font: 700 1.05rem 'Sora', system-ui, sans-serif; }
+  .brand img { width: 30px; height: 30px; border-radius: 8px; }
+  nav { display: flex; gap: 22px; font-size: .92rem; }
+  nav a, nav button { color: var(--muted); text-decoration: none; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+  nav a:hover, nav button:hover { color: var(--ink); }
 
-  /* ---------- Top nav ---------- */
-  header.site {
-    position: sticky; top: 0; z-index: 20;
-    background: rgba(10, 12, 16, 0.88);
-    backdrop-filter: saturate(140%) blur(6px);
-    border-bottom: 1px solid var(--border);
+  main { flex: 1; display: grid; grid-template-columns: 1.15fr .85fr; grid-template-rows: minmax(0, 1fr); align-items: center; gap: 48px; padding-top: 8px; padding-bottom: 16px; }
+  .tag { display: inline-block; font-size: .8rem; font-weight: 600; color: var(--orange); background: var(--orange-soft); padding: 6px 12px; border-radius: 99px; }
+  h1 { font-size: clamp(2.2rem, min(5vw, 8.4vh), 4rem); line-height: 1.06; letter-spacing: -.02em; margin: 18px 0 14px; }
+  h1 em { font-style: normal; color: var(--orange); }
+  .lede { margin: 0; color: var(--muted); font-size: 1.08rem; line-height: 1.6; max-width: 46ch; }
+  .acao { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 26px 0 30px; }
+  #baixar {
+    display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 1.05rem;
+    background: var(--orange); color: var(--ink-on-orange); padding: 15px 28px; border-radius: 14px;
+    box-shadow: 0 10px 34px rgba(251,122,36,.38); transition: transform .15s, background .15s;
   }
-  .nav {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 14px 28px; max-width: var(--max); margin: 0 auto;
-  }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; }
-  .brand img { width: 30px; height: 30px; border-radius: 8px; object-fit: cover; }
-  .nav-links { display: flex; gap: 28px; font-size: 0.92rem; font-weight: 500; }
-  .nav-links a { text-decoration: none; color: var(--muted); }
-  .nav-links a:hover { color: var(--ink); }
-  .nav-cta {
-    background: var(--orange); color: var(--ink-on-orange); padding: 9px 18px; border-radius: 999px;
-    font-size: 0.88rem; font-weight: 700; text-decoration: none; white-space: nowrap;
-  }
-  .nav-cta:hover { background: var(--orange-dark); }
+  #baixar:hover { background: var(--orange-dark); transform: translateY(-2px); }
+  #baixar svg { width: 20px; height: 20px; }
+  .meta { color: var(--muted); font-size: .86rem; }
 
-  /* ---------- Hero ---------- */
-  .hero {
-    padding: 88px 0 72px;
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 56px;
-    align-items: center;
+  [role=tablist] { display: flex; gap: 8px; flex-wrap: wrap; }
+  [role=tab] {
+    font: 600 .92rem 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border); border-radius: 99px; padding: 10px 16px; transition: color .15s, background .15s;
   }
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
-    color: var(--orange); margin-bottom: 18px;
-  }
-  .eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--orange); }
-  .hero h1 {
-    font-size: clamp(2.3rem, 4.4vw, 3.4rem);
-    line-height: 1.08;
-    font-weight: 800;
-    letter-spacing: -0.01em;
-  }
-  .hero h1 em { color: var(--orange); font-style: normal; }
-  .hero .lede {
-    margin-top: 20px;
-    font-size: 1.1rem;
-    max-width: 46ch;
-  }
-  .hero-actions { margin-top: 32px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  [role=tab]:hover { color: var(--ink); }
+  [role=tab][aria-selected=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .frase { margin: 16px 0 0; min-height: 3.2em; line-height: 1.6; max-width: 46ch; color: var(--ink); }
 
-  .btn-download {
-    display: inline-flex; align-items: center; gap: 10px;
-    background: var(--orange); color: var(--ink-on-orange); text-decoration: none;
-    padding: 15px 26px; border-radius: 12px; font-weight: 700; font-size: 1rem;
-    box-shadow: 0 10px 24px -8px rgba(251, 122, 36, 0.4);
-    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+  .palco { justify-self: center; height: 100%; min-height: 0; display: flex; align-items: center; }
+  .celular {
+    height: min(100%, 640px); aspect-ratio: 390 / 844; padding: 9px; border-radius: 40px;
+    background: var(--surface-2); border: 1px solid rgba(255,255,255,.18);
+    box-shadow: 0 40px 80px rgba(0,0,0,.6), 0 0 0 6px rgba(255,255,255,.03);
   }
-  .btn-download:hover { background: var(--orange-dark); transform: translateY(-1px); }
-  .btn-download:active { transform: translateY(0); }
-  .btn-download svg { width: 20px; height: 20px; flex: none; }
+  [role=tabpanel] { height: 100%; }
+  [role=tabpanel] img { width: 100%; height: 100%; object-fit: cover; border-radius: 31px; display: block; animation: entra .28s ease-out; }
+  [hidden] { display: none !important; }
+  @keyframes entra { from { opacity: 0; transform: translateY(8px); } }
 
-  .dl-meta { font-size: 0.86rem; color: var(--muted); }
-  .dl-meta strong { color: var(--ink); }
+  footer { display: flex; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; font-size: .82rem; color: var(--muted); padding-top: 10px; padding-bottom: 14px; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+  footer > span:last-child { display: flex; gap: 18px; }
 
-  .hero-card {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 22px;
-    padding: 36px 32px;
-    color: var(--ink);
-    position: relative;
-    overflow: hidden;
+  dialog {
+    width: min(560px, calc(100% - 32px)); max-height: calc(100vh - 32px); overflow: auto; padding: 28px;
+    background: var(--surface); color: var(--ink); border: 1px solid var(--border); border-radius: 20px;
   }
-  .hero-card::after {
-    content: '';
-    position: absolute; inset: auto -40% -60% auto;
-    width: 60%; aspect-ratio: 1;
-    background: radial-gradient(circle, rgba(251,122,36,0.22), transparent 70%);
-  }
-  .hero-card .icon-mark {
-    width: 84px; height: 84px; border-radius: 18px; margin-bottom: 22px;
-    overflow: hidden; border: 1px solid rgba(255,255,255,0.14);
-    box-shadow: 0 12px 30px -10px rgba(0,0,0,0.5);
-  }
-  .hero-card .icon-mark img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
-  .hero-card h3 { font-size: 1.15rem; margin-bottom: 14px; }
-  .flow { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; position: relative; z-index: 1; }
-  .flow li {
-    display: flex; align-items: baseline; gap: 12px;
-    font-size: 0.95rem; color: rgba(243,245,248,0.88);
-    padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.1);
-  }
-  .flow li:last-child { border-bottom: none; padding-bottom: 0; }
-  .flow .n { font-family: 'Sora', sans-serif; font-weight: 700; color: var(--orange); font-size: 0.85rem; }
+  dialog::backdrop { background: rgba(0,0,0,.7); backdrop-filter: blur(4px); }
+  dialog h2 { font-size: 1.3rem; }
+  dialog ol { padding-left: 20px; line-height: 1.7; }
+  dialog ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 18px 0; }
+  dialog li.selo { font-size: .8rem; border: 1px solid var(--border); border-radius: 99px; padding: 6px 12px; }
+  .sha { font-size: .78rem; color: var(--muted); word-break: break-all; }
+  .fechar { font: inherit; font-weight: 600; cursor: pointer; margin-top: 18px; background: var(--ink); color: var(--bg); border: 0; border-radius: 10px; padding: 10px 18px; }
 
-  /* ---------- Section shells ---------- */
-  section { padding: 64px 0; }
-  .section-head { max-width: 58ch; margin-bottom: 40px; }
-  .section-head h2 { font-size: clamp(1.7rem, 2.6vw, 2.2rem); letter-spacing: -0.01em; margin-top: 8px; }
+  /* As consultas usam em: com fonte grande, o layout muda antes de o texto se sobrepor. */
 
-  /* ---------- Features: asymmetric list, not icon-tile grid ---------- */
-  .feature-list { display: flex; flex-direction: column; }
-  .feature-row {
-    display: grid;
-    grid-template-columns: 220px 1fr;
-    gap: 32px;
-    padding: 26px 0;
-    border-top: 1px solid var(--border);
+  /* Computador: tudo cabe na janela. */
+  @media (min-width: 56.25em) and (min-height: 37.5em) {
+    body { height: 100vh; height: 100dvh; min-height: 0; }
+    main { min-height: 0; }
   }
-  .feature-row:last-child { border-bottom: 1px solid var(--border); }
-  .feature-row .tag {
-    font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1rem; color: var(--ink);
+  /* Janela baixa: alinha no topo para o botão continuar à vista. */
+  @media (min-width: 56.25em) and (max-height: 37.4375em) {
+    main { align-items: start; grid-template-rows: none; }
+    .palco { height: auto; align-items: flex-start; }
+    .celular { height: clamp(320px, calc(100vh - 6rem), 640px); }
+    h1 { margin: 10px 0 8px; }
+    .acao { margin: 14px 0 18px; }
   }
-  .feature-row .tag small {
-    display: block; font-family: 'IBM Plex Sans', sans-serif; font-weight: 500;
-    font-size: 0.78rem; color: var(--orange); margin-top: 4px; letter-spacing: 0.02em;
+  /* Celular: título, botão, tela, abas e frase. */
+  @media (max-width: 56.1875em) {
+    main { display: flex; flex-direction: column; align-items: center; gap: 0; text-align: center; }
+    main > section { display: contents; }
+    .acao { flex-direction: column; justify-content: center; gap: 10px; margin: 22px 0; }
+    .palco { order: 1; height: auto; }
+    [role=tablist] { order: 2; justify-content: center; margin-top: 20px; }
+    .frase { order: 3; }
+    .celular { height: min(62vh, 560px); }
+    footer { justify-content: center; text-align: center; }
   }
-  .feature-row p { font-size: 1rem; max-width: 60ch; }
-
-  /* ---------- Free vs Premium comparison ---------- */
-  .compare {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
-  }
-  .compare-row {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr 1fr;
-    border-top: 1px solid var(--border);
-  }
-  .compare-row:first-child { border-top: none; }
-  .compare-row > div { padding: 18px 22px; display: flex; align-items: center; gap: 10px; }
-  .compare-row .feature-name { font-size: 0.95rem; color: var(--ink); font-weight: 500; }
-  .compare-head {
-    background: var(--surface-2);
-    font-family: 'Sora', sans-serif; font-weight: 700; font-size: 0.92rem;
-  }
-  .compare-head .col-premium { color: var(--orange); }
-  .compare-row .col-free, .compare-row .col-premium { justify-content: center; text-align: center; font-size: 0.92rem; }
-  .compare-row:not(.compare-head) .col-premium { background: var(--orange-soft); font-weight: 600; color: var(--ink); }
-  .yes, .no { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; align-items: center; justify-content: center; font-size: 0.78rem; }
-  .yes { background: rgba(52, 211, 153, 0.16); color: var(--emerald); }
-  .no { background: rgba(255,255,255,0.08); color: var(--muted); }
-  .compare-note {
-    margin-top: 18px; font-size: 0.86rem; color: var(--muted); max-width: 70ch;
-  }
-  @media (max-width: 720px) {
-    .compare-row { grid-template-columns: 1.2fr 0.9fr 0.9fr; }
-    .compare-row > div { padding: 14px 10px; }
-    .compare-row .feature-name { font-size: 0.86rem; }
-  }
-
-  /* ---------- Trust / data strip + Novidades highlights ---------- */
-  .trust, .highlight-grid {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 30px 32px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 24px;
-  }
-  .trust .item strong, .highlight-grid .item strong {
-    display: block; font-family: 'Sora', sans-serif; font-size: 1.1rem; color: var(--ink); margin-bottom: 6px;
-  }
-  .trust .item span, .highlight-grid .item span { font-size: 0.86rem; color: var(--muted); }
-
-  /* ---------- Download panel ---------- */
-  .download-panel {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 24px;
-    padding: 56px 48px;
-    color: var(--ink);
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 40px;
-    align-items: center;
-  }
-  .download-panel h2 { color: var(--ink); font-size: clamp(1.6rem, 2.4vw, 2.1rem); }
-  .download-panel p.lead { color: rgba(243,245,248,0.72); margin-top: 14px; font-size: 1.02rem; max-width: 48ch; }
-  .download-panel .dl-meta { color: rgba(243,245,248,0.6); }
-  .download-panel .dl-meta strong { color: var(--ink); }
-
-  .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
-  .steps li { display: flex; gap: 12px; font-size: 0.92rem; color: rgba(243,245,248,0.82); }
-  .steps .num {
-    flex: none; width: 26px; height: 26px; border-radius: 50%;
-    background: var(--orange-soft); display: flex; align-items: center; justify-content: center;
-    font-family: 'Sora', sans-serif; font-weight: 700; font-size: 0.78rem; color: var(--orange);
-  }
-  .checksum {
-    margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.12);
-    font-size: 0.78rem; color: rgba(243,245,248,0.5);
-    word-break: break-all; font-family: 'IBM Plex Mono', ui-monospace, monospace;
-  }
-  .checksum b { color: rgba(243,245,248,0.78); font-family: 'IBM Plex Sans', sans-serif; }
-
-  /* ---------- Lead capture (non-blocking) ---------- */
-  .lead-panel {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 44px 40px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-    align-items: start;
-  }
-  .lead-panel h2 { font-size: clamp(1.4rem, 2.2vw, 1.8rem); margin-top: 8px; }
-  .lead-panel p.lead { margin-top: 14px; max-width: 44ch; }
-  #lead-form { display: flex; flex-direction: column; gap: 14px; }
-  .lead-field { display: flex; flex-direction: column; gap: 6px; }
-  .lead-field label { font-size: 0.84rem; font-weight: 600; color: var(--ink); }
-  .lead-field input {
-    padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border);
-    font-family: inherit; font-size: 0.95rem; background: var(--surface-2); color: var(--ink);
-  }
-  .lead-field input::placeholder { color: var(--muted); }
-  .lead-field input:focus { outline: 2px solid var(--orange); outline-offset: 1px; }
-  .lead-submit { border: none; cursor: pointer; justify-content: center; margin-top: 4px; }
-  .lead-message { margin-top: 2px; font-size: 0.88rem; min-height: 1.2em; }
-  .lead-message.ok { color: var(--emerald); }
-  .lead-message.err { color: #F87171; }
-
-  footer {
-    padding: 36px 0 48px;
-    border-top: 1px solid var(--border);
-    display: flex; justify-content: space-between; align-items: center;
-    font-size: 0.84rem; color: var(--muted); flex-wrap: wrap; gap: 12px;
-  }
-
-  @media (max-width: 860px) {
-    .nav-links { display: flex; gap: 14px; font-size: 0.78rem; }
-    .hero { grid-template-columns: 1fr; padding: 52px 0 48px; gap: 36px; }
-    .hero-card { order: -1; }
-    .feature-row { grid-template-columns: 1fr; gap: 8px; }
-    .trust, .highlight-grid { grid-template-columns: repeat(2, 1fr); padding: 24px; gap: 18px; }
-    .download-panel { grid-template-columns: 1fr; padding: 36px 24px; }
-    .lead-panel { grid-template-columns: 1fr; padding: 32px 24px; }
-  }
-
-  @media (max-width: 560px) {
-    .wrap, .nav { padding-left: 18px; padding-right: 18px; }
-    section { padding: 48px 0; }
-    .hero-actions { flex-direction: column; align-items: stretch; }
-    .btn-download { justify-content: center; }
-    .trust, .highlight-grid { grid-template-columns: 1fr; }
-    .nav { flex-wrap: wrap; row-gap: 10px; }
-    .nav-links { order: 3; width: 100%; justify-content: center; gap: 16px; }
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; }
+    [role=tabpanel] img { animation: none; }
+    #baixar, [role=tab] { transition: none; }
+    #baixar:hover { transform: none; }
   }
 </style>
 </head>
 <body>
 
-<header class="site">
-  <div class="nav">
-    <div class="brand"><img src="./icon.png" alt="" /> Cronos Edital</div>
-    <nav class="nav-links">
-      <a href="#funcionalidades">Funcionalidades</a>
-      <a href="#novidades">Novidades</a>
-      <a href="#codigo-aberto">Código aberto</a>
-      <a href="#download">Download</a>
-      <a href="https://github.com/cronos-edital/cronos-edital">GitHub</a>
-    </nav>
-    <a class="nav-cta" href="#download">Baixar APK</a>
-  </div>
+<header class="wrap">
+  <div class="brand"><img src="./icon.png" alt="" /> Cronos Edital</div>
+  <nav aria-label="Principal">
+    <button type="button" data-abre="instalar">Instalar</button>
+    <a href="./privacidade.html">Privacidade</a>
+    <a href="https://github.com/cronos-edital/cronos-edital">GitHub</a>
+  </nav>
 </header>
 
 <main class="wrap">
+  <section>
+    <span class="tag">Gratuito · sem anúncios · funciona offline</span>
+    <h1>Seu edital vira<br><em>plano de estudo.</em></h1>
+    <p class="lede">O app para concurseiros que organiza matérias, monta o cronograma, cronometra as sessões e lembra o que revisar.</p>
+    <div class="acao">
+      <a id="baixar" href="https://github.com/cronos-edital/cronos-edital/releases/latest/download/app-release.apk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>
+        Baixar APK
+      </a>
+      <span class="meta">Android<span id="versao"></span></span>
+    </div>
 
-  <section class="hero">
-    <div>
-      <div class="eyebrow">Android · gratuito · dados locais</div>
-      <h1>Organize seu edital.<br><em>Evolua</em> seus estudos.</h1>
-      <p class="lede">Cronos Edital transforma qualquer edital de concurso público em um plano de estudo prático: matérias, cronograma, sessões cronometradas, simulados e revisão espaçada — tudo em um único app, sem depender de planilhas.</p>
-      <div class="hero-actions">
-        <a class="btn-download" id="hero-download" href="https://github.com/cronos-edital/cronos-edital/releases/latest/download/app-release.apk">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>
-          Baixar APK agora
-        </a>
-        <div class="dl-meta">Versão <strong id="meta-version">—</strong> · <span id="meta-size">—</span></div>
-      </div>
+    <div role="tablist" aria-label="Telas do app">
+      <button type="button" role="tab" id="aba-edital" aria-controls="tela-edital" aria-selected="true">Edital</button>
+      <button type="button" role="tab" id="aba-cronograma" aria-controls="tela-cronograma" aria-selected="false" tabindex="-1">Cronograma</button>
+      <button type="button" role="tab" id="aba-cronometro" aria-controls="tela-cronometro" aria-selected="false" tabindex="-1">Cronômetro</button>
+      <button type="button" role="tab" id="aba-revisao" aria-controls="tela-revisao" aria-selected="false" tabindex="-1">Revisão</button>
     </div>
-    <div class="hero-card">
-      <div class="icon-mark"><img src="./icon.png" alt="" /></div>
-      <h3>Do edital ao resultado</h3>
-      <ul class="flow">
-        <li><span class="n">01</span> Cadastre o edital e ele se transforma em matérias e tópicos</li>
-        <li><span class="n">02</span> Monte o cronograma e estude com o cronômetro integrado</li>
-        <li><span class="n">03</span> Revise com flashcards de repetição espaçada</li>
-        <li><span class="n">04</span> Valide o conhecimento em simulados e acompanhe o dashboard</li>
-      </ul>
-    </div>
+    <p class="frase" data-de="tela-edital">Cadastre o edital e acompanhe cada matéria e tópico: o que já estudou e o que falta.</p>
+    <p class="frase" data-de="tela-cronograma" hidden>As horas da semana são distribuídas pelas matérias conforme seu progresso e seus acertos.</p>
+    <p class="frase" data-de="tela-cronometro" hidden>Cronômetro livre ou Pomodoro. Cada sessão fica registrada na matéria e no tópico.</p>
+    <p class="frase" data-de="tela-revisao" hidden>Flashcards com revisão espaçada trazem o conteúdo de volta antes de você esquecer.</p>
   </section>
 
-  <section id="funcionalidades">
-    <div class="section-head">
-      <div class="eyebrow">Funcionalidades</div>
-      <h2>Tudo que a preparação para um concurso exige, em um lugar só</h2>
+  <div class="palco">
+    <div class="celular">
+      <div role="tabpanel" id="tela-edital" aria-labelledby="aba-edital"><img src="./img/edital.png" alt="Tela do edital com horas estudadas, tópicos concluídos e lista de matérias" /></div>
+      <div role="tabpanel" id="tela-cronograma" aria-labelledby="aba-cronograma" hidden><img src="./img/cronograma.png" alt="Tela do cronograma com as matérias do dia e as horas de cada uma" /></div>
+      <div role="tabpanel" id="tela-cronometro" aria-labelledby="aba-cronometro" hidden><img src="./img/cronometro.png" alt="Tela do cronômetro com concurso, matéria e botão de iniciar" /></div>
+      <div role="tabpanel" id="tela-revisao" aria-labelledby="aba-revisao" hidden><img src="./img/revisao.png" alt="Tela de flashcard com a pergunta: quando ocorre a crase?" /></div>
     </div>
-    <div class="feature-list">
-      <div class="feature-row">
-        <div class="tag">Edital → plano<small>Organização</small></div>
-        <p>Cadastre concursos e editais e organize o conteúdo em matérias e tópicos, com cronograma de estudos vinculado a cada etapa.</p>
-      </div>
-      <div class="feature-row">
-        <div class="tag">Cronômetro<small>Execução</small></div>
-        <p>Cronômetro de estudo integrado registra cada sessão automaticamente, com histórico completo de tempo dedicado por matéria e tópico.</p>
-      </div>
-      <div class="feature-row">
-        <div class="tag">Simulados<small>Avaliação</small></div>
-        <p>Simulados e dashboard de desempenho mostram evolução, acertos e pontos fracos por concurso, sem precisar cruzar planilhas.</p>
-      </div>
-      <div class="feature-row">
-        <div class="tag">Flashcards<small>Retenção</small></div>
-        <p>Flashcards com revisão espaçada reforçam o que já foi estudado; é possível importar conteúdo existente para virar cartões de revisão.</p>
-      </div>
-      <div class="feature-row">
-        <div class="tag">Biblioteca<small>Material</small></div>
-        <p>Biblioteca de materiais mantém PDFs, resumos e anotações organizados junto do restante do plano de estudo.</p>
-      </div>
-      <div class="feature-row">
-        <div class="tag">Local-first<small>Privacidade</small></div>
-        <p>Os dados ficam no SQLite do próprio aparelho: o app funciona offline e o progresso não depende de conexão com servidor algum.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="novidades">
-    <div class="section-head">
-      <div class="eyebrow">Novidades</div>
-      <h2>Recém-lançado: o app agora monta seu plano por você</h2>
-    </div>
-    <div class="highlight-grid">
-      <div class="item"><strong>Ciclo de estudos automático</strong><span>Distribui os minutos do seu dia entre as matérias, priorizando onde seu desempenho é pior</span></div>
-      <div class="item"><strong>Indicador de produtividade</strong><span>Mostra em qual horário do dia você rende mais, com base no seu próprio histórico</span></div>
-      <div class="item"><strong>Gamificação com XP</strong><span>Pontos por minuto estudado e por simulado concluído, somados ao streak de dias consecutivos</span></div>
-      <div class="item"><strong>Modo foco assistido</strong><span>Notificação do Android acompanha a sessão em andamento, sem precisar manter o app aberto</span></div>
-    </div>
-  </section>
-
-  <section id="codigo-aberto">
-    <div class="section-head">
-      <div class="eyebrow">Código aberto</div>
-      <h2>Gratuito pra sempre. Sem Premium, sem anúncios, sem licença.</h2>
-    </div>
-    <div class="highlight-grid">
-      <div class="item"><strong>100% gratuito</strong><span>Nenhuma funcionalidade bloqueada atrás de pagamento ou assinatura</span></div>
-      <div class="item"><strong>Sem anúncios</strong><span>Nenhum banner, nenhum intersticial, nenhum rastreamento</span></div>
-      <div class="item"><strong>Editais ilimitados</strong><span>Cadastre quantos editais quiser, manualmente ou com ajuda de IA</span></div>
-      <div class="item"><strong>Código público</strong><span>O repositório é aberto no GitHub, licença MIT, PRs são bem-vindos</span></div>
-    </div>
-  </section>
-
-  <section id="como-funciona">
-    <div class="trust">
-      <div class="item"><strong>100% local</strong><span>Dados no SQLite do aparelho, funciona offline, sem permissão de internet</span></div>
-      <div class="item"><strong>Tema claro/escuro</strong><span>Material 3, adaptado à preferência do sistema</span></div>
-      <div class="item"><strong>Sem conta, sem licença</strong><span>Nada de login, assinatura ou ativação por dispositivo</span></div>
-    </div>
-  </section>
-
-  <section id="download">
-    <div class="download-panel">
-      <div>
-        <div class="eyebrow">Download direto · sem Play Store</div>
-        <h2>Baixe sempre a build mais recente</h2>
-        <p class="lead">O botão abaixo aponta para o pacote assinado da última versão publicada. Cada atualização do app republica este mesmo link — não é preciso guardar favoritos de versão.</p>
-        <div class="hero-actions">
-          <a class="btn-download" id="panel-download" href="https://github.com/cronos-edital/cronos-edital/releases/latest/download/app-release.apk">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>
-            Baixar app-release.apk
-          </a>
-          <div class="dl-meta">Versão <strong id="meta-version-2">—</strong> · <span id="meta-size-2">—</span></div>
-        </div>
-        <div class="checksum">
-          <b>SHA-256 do pacote:</b><br>
-          <span id="meta-sha">—</span>
-        </div>
-      </div>
-      <ol class="steps">
-        <li><span class="num">1</span> Baixe o arquivo <code>.apk</code> pelo botão.</li>
-        <li><span class="num">2</span> No Android, permita instalação de fontes desconhecidas para o navegador/gerenciador de arquivos usado.</li>
-        <li><span class="num">3</span> Abra o arquivo baixado e confirme a instalação.</li>
-        <li><span class="num">4</span> Abra o Cronos Edital e cadastre seu primeiro edital.</li>
-      </ol>
-    </div>
-  </section>
-
+  </div>
 </main>
 
 <footer class="wrap">
-  <div>© <span id="year"></span> Cronos Edital.</div>
-  <div class="nav-links" style="gap:18px;">
+  <span>© <span id="ano"></span> Cronos Edital · código aberto, licença MIT</span>
+  <span>
     <a href="./privacidade.html">Privacidade</a>
     <a href="./termos.html">Termos de uso</a>
     <a href="https://github.com/cronos-edital/cronos-edital">GitHub</a>
-  </div>
-  <div>Build Android distribuída fora da Play Store — verifique o SHA-256 antes de instalar.</div>
+  </span>
 </footer>
 
+<dialog id="instalar" aria-labelledby="titulo-instalar">
+  <h2 id="titulo-instalar">Como instalar no Android</h2>
+  <ol>
+    <li>Toque em <strong>Baixar APK</strong>.</li>
+    <li>No Android, permita a instalação de fontes desconhecidas para o navegador ou gerenciador de arquivos usado.</li>
+    <li>Abra o arquivo baixado e confirme a instalação.</li>
+    <li>Abra o Cronos Edital e cadastre seu primeiro edital.</li>
+  </ol>
+  <ul>
+    <li class="selo">Sem conta</li>
+    <li class="selo">Dados no aparelho</li>
+    <li class="selo">Sem anúncios</li>
+    <li class="selo">Código aberto (MIT)</li>
+  </ul>
+  <p class="sha" id="sha-linha" hidden><strong>SHA-256 do APK:</strong> <span id="sha"></span></p>
+  <form method="dialog"><button class="fechar">Fechar</button></form>
+</dialog>
+
 <script>
-  document.getElementById('year').textContent = new Date().getFullYear();
+  const $ = (id) => document.getElementById(id);
+  $('ano').textContent = new Date().getFullYear();
 
-  fetch('./version.json', { cache: 'no-store' })
-    .then((r) => r.json())
-    .then((data) => {
-      const sizeMb = (data.sizeBytes / (1024 * 1024)).toFixed(1) + ' MB';
-      const versionLabel = data.version;
-
-      document.getElementById('meta-version').textContent = versionLabel;
-      document.getElementById('meta-size').textContent = sizeMb;
-      document.getElementById('meta-version-2').textContent = versionLabel;
-      document.getElementById('meta-size-2').textContent = sizeMb;
-      document.getElementById('meta-sha').textContent = data.sha256;
-
-      const url = data.downloadUrl || 'https://github.com/cronos-edital/cronos-edital/releases/latest/download/app-release.apk';
-      document.getElementById('hero-download').href = url;
-      document.getElementById('panel-download').href = url;
-    })
-    .catch(() => {
-      // Sem version.json, o link estático da última GitHub Release funciona,
-      // mas os detalhes de versão/tamanho/checksum não são exibidos.
+  const abas = [...document.querySelectorAll('[role=tab]')];
+  function escolher(aba) {
+    for (const a of abas) {
+      const ativa = a === aba;
+      const tela = a.getAttribute('aria-controls');
+      a.setAttribute('aria-selected', ativa);
+      a.tabIndex = ativa ? 0 : -1;
+      $(tela).hidden = !ativa;
+      document.querySelector(`[data-de="${tela}"]`).hidden = !ativa;
+    }
+  }
+  abas.forEach((aba, i) => {
+    aba.addEventListener('click', () => escolher(aba));
+    aba.addEventListener('keydown', (e) => {
+      const passo = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!passo) return;
+      e.preventDefault();
+      const outra = abas[(i + passo + abas.length) % abas.length];
+      escolher(outra);
+      outra.focus();
     });
+  });
 
+  for (const botao of document.querySelectorAll('[data-abre]')) {
+    botao.addEventListener('click', () => $(botao.dataset.abre).showModal());
+  }
+
+  // version.json é atualizado pelo workflow de release. Sem ele, o link fixo acima vale.
+  fetch('./version.json', { cache: 'no-store' })
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then((d) => {
+      const partes = [];
+      if (d.version) partes.push(`versão ${d.version}`);
+      if (d.sizeBytes) partes.push(`${Math.round(d.sizeBytes / 1048576)} MB`);
+      if (partes.length) $('versao').textContent = ` · ${partes.join(' · ')}`;
+      if (d.downloadUrl) $('baixar').href = d.downloadUrl;
+      if (d.sha256) { $('sha').textContent = d.sha256; $('sha-linha').hidden = false; }
+    })
+    .catch(() => {});
 </script>
 
 </body>

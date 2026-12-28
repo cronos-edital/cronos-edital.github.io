@@ -95,6 +95,10 @@
   dialog h2 { font-size: 1.3rem; }
   dialog ol { padding-left: 20px; line-height: 1.7; }
   dialog ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 18px 0; }
+  dialog ul.lista { display: block; list-style: disc; padding-left: 20px; margin: 8px 0 16px; line-height: 1.6; }
+  dialog ul.lista li { margin-bottom: 6px; }
+  .selo-op { font-size: .72rem; font-weight: 600; color: var(--orange); background: var(--orange-soft); padding: 2px 8px; border-radius: 99px; margin-left: 6px; }
+  dialog a { color: inherit; }
   dialog li.selo { font-size: .8rem; border: 1px solid var(--border); border-radius: 99px; padding: 6px 12px; }
   .sha { font-size: .78rem; color: var(--muted); word-break: break-all; }
   .fechar { font: inherit; font-weight: 600; cursor: pointer; margin-top: 18px; background: var(--ink); color: var(--bg); border: 0; border-radius: 10px; padding: 10px 18px; }
@@ -138,6 +142,7 @@
 <header class="wrap">
   <div class="brand"><img src="./icon.png" alt="" /> Cronos Edital</div>
   <nav aria-label="Principal">
+    <button type="button" data-abre="novidades">Novidades</button>
     <button type="button" data-abre="instalar">Instalar</button>
     <a href="./privacidade.html">Privacidade</a>
     <a href="https://github.com/cronos-edital/cronos-edital">GitHub</a>
@@ -190,6 +195,28 @@
   </span>
 </footer>
 
+<dialog id="novidades" aria-labelledby="titulo-novidades">
+  <h2 id="titulo-novidades">Novidades da versão 1.9</h2>
+  <p><strong>Sincronização entre celular e computador</strong> <span class="selo-op">opcional</span></p>
+  <ul class="lista">
+    <li>Mantenha editais, matérias, sessões de estudo, questões, simulados, flashcards, revisões, caderno de erros e metas iguais nos seus aparelhos.</li>
+    <li>Os dados ficam numa pasta oculta do <em>seu</em> Google Drive, que só o app enxerga. Não há servidor do projeto nem cadastro.</li>
+    <li>Sincroniza ao abrir o app, alguns segundos depois de cada alteração e pelo botão “Sincronizar agora”. Desligada por padrão: ative em Mais → Sincronização.</li>
+    <li>Tema, notificações e o cronômetro em andamento não são sincronizados.</li>
+  </ul>
+  <p><strong>Flashcards</strong></p>
+  <ul class="lista">
+    <li>Importação do Anki/AnkiDroid com busca e escolha dos cards.</li>
+    <li>Busca e filtros no baralho, e desfazer a última resposta (Ctrl+Z no computador).</li>
+  </ul>
+  <p><strong>Visual</strong></p>
+  <ul class="lista">
+    <li>Nova paleta Índigo e Âmbar, nos temas claro e escuro.</li>
+  </ul>
+  <p class="sha">Ao ligar a sincronização o app passa a usar a internet só para falar com o Google Drive. Veja a <a href="./privacidade.html">Política de Privacidade</a>.</p>
+  <form method="dialog"><button class="fechar">Fechar</button></form>
+</dialog>
+
 <dialog id="instalar" aria-labelledby="titulo-instalar">
   <h2 id="titulo-instalar">Como instalar</h2>
   <p><strong>Android</strong></p>
@@ -214,6 +241,7 @@
   <ul>
     <li class="selo">Sem conta</li>
     <li class="selo">Dados no aparelho</li>
+    <li class="selo">Sincronização opcional</li>
     <li class="selo">Sem anúncios</li>
     <li class="selo">Código aberto (MIT)</li>
   </ul>

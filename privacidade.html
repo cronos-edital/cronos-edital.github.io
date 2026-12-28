@@ -69,10 +69,11 @@
 
   <div class="card">
     <p>O Cronos Edital é um aplicativo <strong>local e de código aberto</strong>:
-    ele não tem servidor próprio, não exige conta de usuário e não envia os
-    dados que você cadastra (editais, matérias, questões, sessões de estudo,
-    simulados) para nenhum lugar. Tudo fica salvo no banco de dados local
-    (SQLite) do seu próprio aparelho.</p>
+    ele não tem servidor próprio, não exige conta de usuário e, por padrão,
+    não envia os dados que você cadastra (editais, matérias, questões,
+    sessões de estudo, simulados) para nenhum lugar. Tudo fica salvo no banco
+    de dados local (SQLite) do seu próprio aparelho. A única exceção é a
+    sincronização opcional descrita abaixo, que você precisa ligar.</p>
   </div>
 
   <section>
@@ -80,6 +81,38 @@
     <p>Nada. O app não coleta, não vende e não compartilha dados pessoais
     com terceiros, porque não tem onde guardá-los fora do seu aparelho. Não
     há analytics, não há rastreamento de uso e não há anúncios.</p>
+  </section>
+
+  <section>
+    <h2>Sincronização com o Google Drive (opcional)</h2>
+    <p>Na versão 1.9, em <em>Mais → Sincronização</em>, você pode conectar a sua
+    conta Google para manter o celular e o computador com os mesmos dados.
+    Essa função vem desligada e só funciona depois que você entra na sua conta
+    e autoriza o app.</p>
+    <p><strong>Acesso solicitado:</strong> apenas o escopo
+    <code>drive.appdata</code>, que dá ao app acesso a uma pasta oculta de dados
+    do aplicativo no seu Drive. O app não vê, não lista e não altera nenhum
+    outro arquivo seu.</p>
+    <p><strong>O que é guardado nessa pasta:</strong> os dados de estudo que você
+    cadastrou (editais, matérias, tópicos, sessões, questões, simulados,
+    flashcards, revisões, eventos, caderno de erros e metas), em arquivos
+    compactados, mais um identificador aleatório de cada aparelho. Tema,
+    notificações e cronômetro em andamento não são enviados.</p>
+    <p><strong>Para onde vão os dados:</strong> somente do seu aparelho para o
+    seu Google Drive, e de volta para os seus outros aparelhos. Os desenvolvedores
+    do Cronos Edital não recebem, não armazenam e não têm acesso a esses dados
+    nem à sua conta. O token de acesso fica apenas no banco local do aparelho.</p>
+    <p><strong>Como parar e apagar:</strong> use <em>Desconectar</em> na tela de
+    Sincronização, ou revogue o acesso em
+    <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.
+    Os dados na pasta oculta continuam no seu Drive até você apagá-los (em
+    drive.google.com → Configurações → Gerenciar aplicativos → Cronos Edital →
+    Excluir dados ocultos do app).</p>
+    <p>O uso das informações recebidas das APIs do Google segue a
+    <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de Dados do Usuário dos Serviços de API do Google</a>,
+    incluindo os requisitos de Uso Limitado: os dados são usados apenas para
+    prover a sincronização, não são transferidos a terceiros, não são usados
+    para publicidade e não são lidos por pessoas.</p>
   </section>
 
   <section>
@@ -93,15 +126,18 @@
   <section>
     <h2>Permissões do Android</h2>
     <p>O app pode pedir acesso a arquivos (pra importar/exportar questões e
-    backups) e notificações (pro modo foco assistido). Nenhuma dessas
-    permissões é usada pra enviar dados a servidores externos — o app nem
-    declara a permissão de internet no Android.</p>
+    backups) e notificações (pro modo foco assistido). Essas
+    permissões não são usadas pra enviar dados a servidores externos. A
+    permissão de internet existe só para a busca de editais e para a
+    sincronização opcional com o Google Drive.</p>
   </section>
 
   <section>
     <h2>Desinstalação</h2>
     <p>Se você desinstalar o app, todos os dados salvos localmente são
-    apagados junto, conforme o comportamento padrão do Android.</p>
+    apagados junto, conforme o comportamento padrão do Android. Se você usou a
+    sincronização, a cópia na pasta oculta do seu Google Drive permanece até
+    você excluí-la, como descrito acima.</p>
   </section>
 
   <section>

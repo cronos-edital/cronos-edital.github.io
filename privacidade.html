@@ -84,9 +84,10 @@
   </section>
 
   <section>
-    <h2>Sincronização com o Google Drive (opcional)</h2>
-    <p>Na versão 1.9, em <em>Mais → Sincronização</em>, você pode conectar a sua
-    conta Google para manter o celular e o computador com os mesmos dados.
+    <h2>Sincronização (opcional): Google Drive ou servidor WebDAV</h2>
+    <p>Em <em>Mais → Sincronização</em>, você pode conectar a sua conta Google
+    ou um servidor WebDAV seu (como um Nextcloud) para manter o celular e o
+    computador com os mesmos dados.
     Essa função vem desligada e só funciona depois que você entra na sua conta
     e autoriza o app.</p>
     <p><strong>Acesso solicitado:</strong> apenas o escopo
@@ -96,16 +97,28 @@
     <p><strong>O que é guardado nessa pasta:</strong> os dados de estudo que você
     cadastrou (editais, matérias, tópicos, sessões, questões, simulados,
     flashcards, revisões, eventos, caderno de erros e metas), em arquivos
-    compactados, mais um identificador aleatório de cada aparelho. Tema,
-    notificações e cronômetro em andamento não são enviados.</p>
+    compactados, mais um identificador aleatório de cada aparelho. Os PDFs,
+    EPUBs e notas que você adicionou à Biblioteca (até 50 MB cada) também são
+    enviados, comprimidos quando isso compensa, e os links que você guardou
+    acompanham os demais dados. Vídeos do aparelho não são enviados. Tema,
+    notificações e cronômetro em andamento também não.</p>
     <p><strong>Para onde vão os dados:</strong> somente do seu aparelho para o
     seu Google Drive, e de volta para os seus outros aparelhos. Os desenvolvedores
     do Cronos Edital não recebem, não armazenam e não têm acesso a esses dados
     nem à sua conta. O token de acesso fica apenas no banco local do aparelho.</p>
+    <p><strong>Servidor WebDAV:</strong> se você escolher essa opção, os mesmos
+    arquivos vão para a pasta <code>CronosEdital</code> do servidor que você
+    informar, e o endereço, o usuário e a senha de aplicativo ficam guardados
+    apenas no banco local do seu aparelho. Os dados vão direto do aparelho para
+    esse servidor; o app não os envia a nenhum outro lugar. Use um endereço
+    <code>https://</code> e uma senha de aplicativo, nunca a senha principal da
+    conta.</p>
     <p><strong>Como parar e apagar:</strong> use <em>Desconectar</em> na tela de
     Sincronização, ou revogue o acesso em
     <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.
-    Os dados na pasta oculta continuam no seu Drive até você apagá-los (em
+    No servidor WebDAV, <em>Desconectar</em> apaga as credenciais do aparelho e
+    você remove a pasta <code>CronosEdital</code> pelo próprio servidor. Os dados
+    na pasta oculta continuam no seu Drive até você apagá-los (em
     drive.google.com → Configurações → Gerenciar aplicativos → Cronos Edital →
     Excluir dados ocultos do app).</p>
     <p>O uso das informações recebidas das APIs do Google segue a
@@ -129,7 +142,8 @@
     backups) e notificações (pro modo foco assistido). Essas
     permissões não são usadas pra enviar dados a servidores externos. A
     permissão de internet existe só para a busca de editais e para a
-    sincronização opcional com o Google Drive.</p>
+    sincronização opcional (Google Drive ou WebDAV), além de abrir os links que
+    você guardou na Biblioteca no seu navegador.</p>
   </section>
 
   <section>

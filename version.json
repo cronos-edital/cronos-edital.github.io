@@ -1,9 +1,9 @@
 {
-  "version": "1.12.1",
-  "tag": "v1.12.1",
-  "releasedAt": "2026-12-30T18:19:17Z",
-  "sizeBytes": 73448799,
-  "sha256": "5e83f536a80030e0c1c1fbfd11bea7b18ad11297dc2673e0989ec621f26445c4",
+  "version": "1.12.2",
+  "tag": "v1.12.2",
+  "releasedAt": "2026-12-30T19:45:09Z",
+  "sizeBytes": 73465187,
+  "sha256": "5d1a9d954186c19ae46afbddfefb60ce0d20944a1f3302db027ece2067ecc257",
   "filename": "app-release.apk",
   "downloadUrl": "https://github.com/cronos-edital/cronos-edital/releases/latest/download/app-release.apk"
 }

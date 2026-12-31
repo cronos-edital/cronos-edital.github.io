@@ -25,7 +25,7 @@
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden;
+    margin: 0; min-height: 100vh; overflow-x: hidden;
     font-family: 'IBM Plex Sans', system-ui, sans-serif; color: var(--ink);
     background: radial-gradient(60rem 40rem at 78% 45%, rgba(251,122,36,.20), transparent 70%), var(--bg);
     -webkit-font-smoothing: antialiased;
@@ -42,6 +42,7 @@
   nav a, nav button { color: var(--muted); text-decoration: none; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
   nav a:hover, nav button:hover { color: var(--ink); }
 
+  .topo { min-height: 100vh; display: flex; flex-direction: column; }
   main { flex: 1; display: grid; grid-template-columns: 1.15fr .85fr; grid-template-rows: minmax(0, 1fr); align-items: center; gap: 48px; padding-top: 8px; padding-bottom: 16px; }
   .tag { display: inline-block; font-size: .8rem; font-weight: 600; color: var(--orange); background: var(--orange-soft); padding: 6px 12px; border-radius: 99px; }
   h1 { font-size: clamp(2.2rem, min(5vw, 8.4vh), 4rem); line-height: 1.06; letter-spacing: -.02em; margin: 18px 0 14px; }
@@ -107,7 +108,7 @@
 
   /* Computador: tudo cabe na janela. */
   @media (min-width: 56.25em) and (min-height: 37.5em) {
-    body { height: 100vh; height: 100dvh; min-height: 0; }
+    .topo { height: 100vh; height: 100dvh; min-height: 0; }
     main { min-height: 0; }
   }
   /* Janela baixa: alinha no topo para o botão continuar à vista. */
@@ -130,6 +131,43 @@
     .celular { height: min(62vh, 560px); }
     footer { justify-content: center; text-align: center; }
   }
+
+  .selos { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; flex-basis: 100%; }
+  .selos li { font-size: .8rem; color: var(--muted); border: 1px solid var(--border); border-radius: 99px; padding: 5px 12px; }
+  .novo { flex-basis: 100%; text-align: left; font: inherit; font-size: .9rem; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; }
+  .novo strong { color: var(--orange); }
+  .novo:hover { color: var(--ink); }
+
+  .secao { padding-block: 72px 8px; }
+  .secao h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); letter-spacing: -.02em; line-height: 1.15; margin-bottom: 12px; }
+  .secao > p.sub { color: var(--muted); font-size: 1.05rem; line-height: 1.6; max-width: 56ch; margin: 0 0 32px; }
+  .passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; list-style: none; padding: 0; margin: 0; counter-reset: p; }
+  .passos li { counter-increment: p; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 24px; line-height: 1.6; color: var(--muted); }
+  .passos li::before { content: counter(p); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--orange-soft); color: var(--orange); font: 700 1rem 'Sora', system-ui, sans-serif; margin-bottom: 14px; }
+  .passos strong { display: block; color: var(--ink); font: 700 1.1rem 'Sora', system-ui, sans-serif; margin-bottom: 6px; }
+  .blocos { display: grid; gap: 56px; }
+  .bloco { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .bloco:nth-child(even) .bloco-img { order: 2; }
+  .bloco-img { justify-self: center; width: min(100%, 250px); aspect-ratio: 390 / 844; padding: 7px; border-radius: 34px; background: var(--surface-2); border: 1px solid rgba(255,255,255,.18); box-shadow: 0 30px 60px rgba(0,0,0,.5); }
+  .bloco-img img { width: 100%; height: 100%; object-fit: cover; border-radius: 27px; display: block; }
+  .bloco h3 { font: 700 1.4rem/1.2 'Sora', system-ui, sans-serif; letter-spacing: -.01em; margin: 0 0 10px; }
+  .bloco p { color: var(--muted); line-height: 1.65; margin: 0 0 10px; max-width: 48ch; }
+  .bloco ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); line-height: 1.7; }
+  .botao-final { display: inline-flex; align-items: center; text-decoration: none; font-weight: 600; font-size: 1.05rem; background: var(--orange); color: var(--ink-on-orange); padding: 15px 28px; border-radius: 14px; box-shadow: 0 10px 34px rgba(251,122,36,.38); }
+  .botao-final:hover { background: var(--orange-dark); }
+  .botao-sec { font: inherit; font-weight: 600; font-size: 1.05rem; cursor: pointer; background: none; color: var(--orange); border: 1px solid var(--orange); padding: 14px 24px; border-radius: 14px; }
+  .botao-sec:hover { background: var(--orange-soft); }
+  .cta-final { text-align: center; padding-block: 72px 56px; }
+  .cta-final .acao { justify-content: center; margin-bottom: 0; }
+  @media (max-width: 56.1875em) {
+    .passos { grid-template-columns: 1fr; }
+    .bloco { grid-template-columns: 1fr; gap: 20px; text-align: center; }
+    .bloco:nth-child(even) .bloco-img { order: 0; }
+    .bloco p { margin-inline: auto; }
+    .bloco ul { text-align: left; display: inline-block; }
+    .secao { padding-top: 48px; }
+    .selos, .novo { justify-content: center; text-align: center; }
+  }
   @media (prefers-reduced-motion: reduce) {
     [role=tabpanel] img { animation: none; }
     #baixar, [role=tab] { transition: none; }
@@ -139,6 +177,7 @@
 </head>
 <body>
 
+<div class="topo">
 <header class="wrap">
   <div class="brand"><img src="./icon.png" alt="" /> Cronos Edital</div>
   <nav aria-label="Principal">
@@ -153,7 +192,7 @@
   <section>
     <span class="tag">Gratuito · sem anúncios · funciona offline</span>
     <h1>Seu edital vira<br><em>plano de estudo.</em></h1>
-    <p class="lede">O app para concurseiros que organiza matérias, monta o cronograma, cronometra as sessões e lembra o que revisar.</p>
+    <p class="lede">Cadastre o edital do seu concurso e estude por matéria, tópico e subtópico, com cronograma, cronômetro, biblioteca de materiais e revisão. O app mostra o que já foi estudado e o que ainda falta.</p>
     <div class="acao">
       <a id="baixar" href="https://github.com/cronos-edital/cronos-edital/releases/latest/download/app-release.apk">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>
@@ -162,6 +201,10 @@
       <a id="windows" href="https://github.com/cronos-edital/cronos-edital/releases/latest">Windows</a>
       <a id="linux" href="https://github.com/cronos-edital/cronos-edital/releases/latest">Linux</a>
       <span class="meta">Android, Windows e Linux (64 bits)<span id="versao"></span></span>
+      <ul class="selos" aria-label="Diferenciais">
+        <li>Sem conta</li><li>Dados no aparelho</li><li>Sem anúncios</li><li>Código aberto (MIT)</li>
+      </ul>
+      <button type="button" class="novo" data-abre="novidades"><strong>Novo na 1.12:</strong> subtópico no cronômetro, pastas na biblioteca e matérias vinculadas →</button>
     </div>
 
     <div role="tablist" aria-label="Telas do app">
@@ -185,6 +228,57 @@
     </div>
   </div>
 </main>
+</div>
+
+<section class="wrap secao" id="como" aria-labelledby="titulo-como">
+  <h2 id="titulo-como">Como funciona</h2>
+  <p class="sub">Três passos, do edital ao dia da prova.</p>
+  <ol class="passos">
+    <li><strong>Cadastre o edital</strong>Importe um arquivo JSON com matérias, tópicos e datas, ou digite à mão. Nome, banca, cargo e salário já vêm preenchidos para revisão.</li>
+    <li><strong>Estude e registre</strong>Cronometre cada sessão por matéria, tópico e subtópico e guarde PDFs, EPUBs, vídeos e links em pastas na biblioteca.</li>
+    <li><strong>Acompanhe e revise</strong>Veja o progresso por tópico, siga o cronograma da semana e volte ao conteúdo no momento certo com flashcards.</li>
+  </ol>
+</section>
+
+<section class="wrap secao" id="recursos" aria-labelledby="titulo-recursos">
+  <h2 id="titulo-recursos">O que você ganha</h2>
+  <p class="sub">Tudo o que o concurseiro costuma montar em planilhas e vários apps, num só lugar e gratuito.</p>
+  <div class="blocos">
+    <article class="bloco">
+      <div class="bloco-img"><img src="./img/edital.png" alt="Tela do edital com horas estudadas, tópicos concluídos e lista de matérias" loading="lazy" /></div>
+      <div><h3>Do edital ao plano de estudo</h3><p>Cadastre o edital uma vez e acompanhe cada matéria e cada tópico: o que já foi estudado, quantas horas e quanto falta.</p><ul><li>Importe por JSON ou digite manualmente</li><li>Pré-Edital: o app escolhe o modo sozinho se a prova ainda não tem data</li><li>Unir a mesma matéria de editais diferentes, sem estudar duas vezes</li></ul></div>
+    </article>
+    <article class="bloco">
+      <div class="bloco-img"><img src="./img/cronometro-subtopico.png" alt="Cronômetro com a lista de subtópicos do tópico escolhido" loading="lazy" /></div>
+      <div><h3>Estude sem perder o fio</h3><p>Escolha matéria, tópico e subtópico e inicie o cronômetro. Ao parar, o app pergunta se você terminou o subtópico e marca como estudado.</p><ul><li>Os pendentes aparecem primeiro, com resumo de quantos faltam</li><li>Modo Livre ou Pomodoro</li></ul></div>
+    </article>
+    <article class="bloco">
+      <div class="bloco-img"><img src="./img/biblioteca.png" alt="Biblioteca com as pastas Resumos, Simulados e Videoaulas" loading="lazy" /></div>
+      <div><h3>Biblioteca organizada em pastas</h3><p>PDFs, EPUBs, notas, vídeos e links do seu material, em pastas e subpastas, com busca em tudo.</p><ul><li>No Android, os arquivos não são copiados: o app guarda só o endereço do original</li><li>Se você importar o mesmo arquivo duas vezes, o app avisa</li></ul></div>
+    </article>
+    <article class="bloco">
+      <div class="bloco-img"><img src="./img/cronograma.png" alt="Cronograma com as matérias do dia e as horas de cada uma" loading="lazy" /></div>
+      <div><h3>Um cronograma que acompanha você</h3><p>As horas da semana são distribuídas entre as matérias conforme o seu progresso e os seus acertos.</p><ul><li>Agenda por dia, semana e mês, com exportação para o seu calendário</li></ul></div>
+    </article>
+    <article class="bloco">
+      <div class="bloco-img"><img src="./img/revisao.png" alt="Flashcard com a pergunta: quando ocorre a crase?" loading="lazy" /></div>
+      <div><h3>Revise antes de esquecer</h3><p>Flashcards com revisão espaçada trazem o conteúdo de volta no momento certo. Importe baralhos do Anki.</p><ul><li>Banco de questões e caderno de erros</li></ul></div>
+    </article>
+    <article class="bloco">
+      <div class="bloco-img"><img src="./img/mais.png" alt="Menu Mais com Matérias, Biblioteca, Metas, Notificações, Sincronização e Tema" loading="lazy" /></div>
+      <div><h3>Metas, lembretes e sincronização</h3><p>Defina metas de horas, questões e flashcards, receba lembretes de estudo e, se quiser, sincronize celular e computador pelo seu Google Drive ou servidor WebDAV.</p><ul><li>Sincronização desligada por padrão: sem conta e sem servidor do projeto</li></ul></div>
+    </article>
+  </div>
+</section>
+
+<section class="wrap cta-final" aria-labelledby="titulo-cta">
+  <h2 id="titulo-cta">Comece pelo seu edital</h2>
+  <p class="sub" style="margin-inline:auto">Gratuito, sem anúncios e sem criar conta.</p>
+  <div class="acao">
+    <a class="botao-final" href="https://github.com/cronos-edital/cronos-edital/releases/latest/download/app-release.apk">Baixar APK</a>
+    <button type="button" class="botao-sec" data-abre="instalar">Como instalar</button>
+  </div>
+</section>
 
 <footer class="wrap">
   <span>© <span id="ano"></span> Cronos Edital · código aberto, licença MIT</span>
@@ -337,7 +431,7 @@
       if (d.version) partes.push(`versão ${d.version}`);
       if (d.sizeBytes) partes.push(`APK ${Math.round(d.sizeBytes / 1048576)} MB`);
       if (partes.length) $('versao').textContent = ` · ${partes.join(' · ')}`;
-      if (d.downloadUrl) $('baixar').href = d.downloadUrl;
+      if (d.downloadUrl) { $('baixar').href = d.downloadUrl; document.querySelector('.botao-final').href = d.downloadUrl; }
       if (/^\d+\.\d+\.\d+$/.test(d.version)) {
         const release = `https://github.com/cronos-edital/cronos-edital/releases/download/v${d.version}/cronos-edital-v${d.version}`;
         $('linux').href = `${release}-x86_64.AppImage`;
